@@ -9,7 +9,7 @@ event.type: "start" and
     )
     or
     (
-        process.name: "net.exe" and
+        process.name: ("net.exe" or "net1.exe") and
         process.args: (
             "user" or
             "group" or
