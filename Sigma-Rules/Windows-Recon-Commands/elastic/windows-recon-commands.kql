@@ -4,7 +4,6 @@ event.type: "start" and
     process.name: (
         "whoami.exe" or
         "ipconfig.exe" or
-        "nltest.exe" or
         "systeminfo.exe"
     )
     or
@@ -14,6 +13,16 @@ event.type: "start" and
             "user" or
             "group" or
             "localgroup"
+        )
+    )
+    or
+    (
+        process.name: "nltest.exe" and
+        process.args: (
+            "/domain_trusts" or
+            "/trusted_domains" or
+            "/dclist" or
+            "/dsgetdc:*"
         )
     )
 )

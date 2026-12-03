@@ -1,0 +1,26 @@
+(
+    Image="*\\whoami.exe"
+    OR Image="*\\ipconfig.exe"
+    OR Image="*\\systeminfo.exe"
+)
+OR
+(
+    (Image="*\\net.exe" OR Image="*\\net1.exe")
+    AND
+    (
+        CommandLine="* user*"
+        OR CommandLine="* group*"
+        OR CommandLine="* localgroup*"
+    )
+)
+OR
+(
+    Image="*\\nltest.exe"
+    AND
+    (
+        CommandLine="*/domain_trusts*"
+        OR CommandLine="*/trusted_domains*"
+        OR CommandLine="*/dclist*"
+        OR CommandLine="*/dsgetdc:*"
+    )
+)

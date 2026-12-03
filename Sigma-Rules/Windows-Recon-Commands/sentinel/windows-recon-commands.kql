@@ -1,7 +1,7 @@
 // Windows Reconnaissance Commands Detection
 // Data source: SecurityEvent
 // Event ID: 4688 - Process Creation
-// MITRE ATT&CK: T1087, T1082, T1016
+// MITRE ATT&CK: T1033, T1016, T1082, T1087, T1069, T1482, T1018
 
 SecurityEvent
 | where EventID == 4688
@@ -10,17 +10,22 @@ SecurityEvent
 | where
     ProcessName endswith @"\whoami.exe"
     or ProcessName endswith @"\ipconfig.exe"
-    or ProcessName endswith @"\nltest.exe"
     or ProcessName endswith @"\systeminfo.exe"
     or (
-        (
-            ProcessName endswith @"\net.exe"
-            or ProcessName endswith @"\net1.exe"
-        )
+        (ProcessName endswith @"\net.exe" or ProcessName endswith @"\net1.exe")
         and (
             ProcessCommandLine contains " user"
             or ProcessCommandLine contains " group"
             or ProcessCommandLine contains " localgroup"
+        )
+    )
+    or (
+        ProcessName endswith @"\nltest.exe"
+        and (
+            ProcessCommandLine contains "/domain_trusts"
+            or ProcessCommandLine contains "/trusted_domains"
+            or ProcessCommandLine contains "/dclist"
+            or ProcessCommandLine contains "/dsgetdc:"
         )
     )
 | project
