@@ -49,7 +49,7 @@ A Sigma detection designed to identify Windows reconnaissance activity involving
 - Microsoft Sentinel KQL – using the `SecurityEvent` table and Event ID 4688.
 - Elastic Security KQL – using Kibana Query Language and ECS fields such as `process.name` and `process.args`.
 
-**Validation:** The Sigma rule parses and validates cleanly with pySigma, and the Splunk conversion completes successfully. The Sentinel and Elastic queries are written and documented but have not yet been tested against live telemetry. Detection effectiveness remains unproven until that testing is completed.
+**Validation:** The Sigma rule passes `sigma check` and pySigma validation with no issues. A Python reference implementation of the detection and behavioural correlation (host + user, 5-minute sliding window, ≥ 3 ATT&CK discovery categories) has been tested against an anonymised Windows Event ID 4688 dataset: 14 raw reconnaissance events → 9 unique actions → 1 correlation alert. Automated classifier and synthetic burst tests are included. The Splunk, Sentinel and Elastic queries have not yet been executed against this dataset, and a known low-and-slow detection gap is documented.
 
 Full documentation, including telemetry requirements and false positive analysis, is available in `Sigma-Rules/Windows-Recon-Commands/`.
 
