@@ -1,0 +1,14 @@
+index=windows sourcetype="WinEventLog:Security" EventCode=4688
+| eval Image=NewProcessName
+| where
+    match(lower(Image), "\\\\(whoami|ipconfig|systeminfo)\\.exe$")
+    OR (
+        match(lower(Image), "\\\\(net|net1)\\.exe$")
+        AND match(lower(CommandLine), "( user| group| localgroup)")
+    )
+    OR (
+        match(lower(Image), "\\\\nltest\\.exe$")
+        AND match(lower(CommandLine), "(/domain_trusts|/trusted_domains|/dclist|/dsgetdc:)")
+    )
+| table _time Computer SubjectUserName Image CommandLine ParentProcessName
+| sort -_time

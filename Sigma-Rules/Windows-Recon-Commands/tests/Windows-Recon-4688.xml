@@ -1,0 +1,493 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Events xmlns:ns0="http://schemas.microsoft.com/win/2004/08/events/event">
+  <ns0:Event>
+    <ns0:System>
+      <ns0:Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <ns0:EventID Qualifiers="">4688</ns0:EventID>
+      <ns0:Version>2</ns0:Version>
+      <ns0:Level>0</ns0:Level>
+      <ns0:Task>13312</ns0:Task>
+      <ns0:Opcode>0</ns0:Opcode>
+      <ns0:Keywords>0x8020000000000000</ns0:Keywords>
+      <ns0:TimeCreated SystemTime="2026-11-23 15:37:31.327568+00:00" />
+      <ns0:EventRecordID>2156</ns0:EventRecordID>
+      <ns0:Correlation ActivityID="" RelatedActivityID="" />
+      <ns0:Execution ProcessID="4" ThreadID="7152" />
+      <ns0:Channel>Security</ns0:Channel>
+      <ns0:Computer>LAB-HOST-01</ns0:Computer>
+      <ns0:Security UserID="" />
+    </ns0:System>
+    <ns0:EventData>
+      <ns0:Data Name="SubjectUserSid">S-1-5-21-1111111111-2222222222-3333333333-1001</ns0:Data>
+      <ns0:Data Name="SubjectUserName">LabUser</ns0:Data>
+      <ns0:Data Name="SubjectDomainName">LAB-HOST-01</ns0:Data>
+      <ns0:Data Name="SubjectLogonId">0x0000000000044871</ns0:Data>
+      <ns0:Data Name="NewProcessId">0x00000000000017dc</ns0:Data>
+      <ns0:Data Name="NewProcessName">C:\Windows\System32\whoami.exe</ns0:Data>
+      <ns0:Data Name="TokenElevationType">%%1937</ns0:Data>
+      <ns0:Data Name="ProcessId">0x0000000000000940</ns0:Data>
+      <ns0:Data Name="CommandLine">"C:\WINDOWS\system32\whoami.exe"</ns0:Data>
+      <ns0:Data Name="TargetUserSid">S-1-0-0</ns0:Data>
+      <ns0:Data Name="TargetUserName">-</ns0:Data>
+      <ns0:Data Name="TargetDomainName">-</ns0:Data>
+      <ns0:Data Name="TargetLogonId">0x0000000000000000</ns0:Data>
+      <ns0:Data Name="ParentProcessName">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</ns0:Data>
+      <ns0:Data Name="MandatoryLabel">S-1-16-12288</ns0:Data>
+    </ns0:EventData>
+  </ns0:Event>
+  <ns0:Event>
+    <ns0:System>
+      <ns0:Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <ns0:EventID Qualifiers="">4688</ns0:EventID>
+      <ns0:Version>2</ns0:Version>
+      <ns0:Level>0</ns0:Level>
+      <ns0:Task>13312</ns0:Task>
+      <ns0:Opcode>0</ns0:Opcode>
+      <ns0:Keywords>0x8020000000000000</ns0:Keywords>
+      <ns0:TimeCreated SystemTime="2026-11-23 15:37:36.939131+00:00" />
+      <ns0:EventRecordID>2157</ns0:EventRecordID>
+      <ns0:Correlation ActivityID="" RelatedActivityID="" />
+      <ns0:Execution ProcessID="4" ThreadID="7152" />
+      <ns0:Channel>Security</ns0:Channel>
+      <ns0:Computer>LAB-HOST-01</ns0:Computer>
+      <ns0:Security UserID="" />
+    </ns0:System>
+    <ns0:EventData>
+      <ns0:Data Name="SubjectUserSid">S-1-5-21-1111111111-2222222222-3333333333-1001</ns0:Data>
+      <ns0:Data Name="SubjectUserName">LabUser</ns0:Data>
+      <ns0:Data Name="SubjectDomainName">LAB-HOST-01</ns0:Data>
+      <ns0:Data Name="SubjectLogonId">0x0000000000044871</ns0:Data>
+      <ns0:Data Name="NewProcessId">0x000000000000051c</ns0:Data>
+      <ns0:Data Name="NewProcessName">C:\Windows\System32\ipconfig.exe</ns0:Data>
+      <ns0:Data Name="TokenElevationType">%%1937</ns0:Data>
+      <ns0:Data Name="ProcessId">0x0000000000000940</ns0:Data>
+      <ns0:Data Name="CommandLine">"C:\WINDOWS\system32\ipconfig.exe"</ns0:Data>
+      <ns0:Data Name="TargetUserSid">S-1-0-0</ns0:Data>
+      <ns0:Data Name="TargetUserName">-</ns0:Data>
+      <ns0:Data Name="TargetDomainName">-</ns0:Data>
+      <ns0:Data Name="TargetLogonId">0x0000000000000000</ns0:Data>
+      <ns0:Data Name="ParentProcessName">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</ns0:Data>
+      <ns0:Data Name="MandatoryLabel">S-1-16-12288</ns0:Data>
+    </ns0:EventData>
+  </ns0:Event>
+  <ns0:Event>
+    <ns0:System>
+      <ns0:Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <ns0:EventID Qualifiers="">4688</ns0:EventID>
+      <ns0:Version>2</ns0:Version>
+      <ns0:Level>0</ns0:Level>
+      <ns0:Task>13312</ns0:Task>
+      <ns0:Opcode>0</ns0:Opcode>
+      <ns0:Keywords>0x8020000000000000</ns0:Keywords>
+      <ns0:TimeCreated SystemTime="2026-11-23 15:37:47.422630+00:00" />
+      <ns0:EventRecordID>2161</ns0:EventRecordID>
+      <ns0:Correlation ActivityID="" RelatedActivityID="" />
+      <ns0:Execution ProcessID="4" ThreadID="108" />
+      <ns0:Channel>Security</ns0:Channel>
+      <ns0:Computer>LAB-HOST-01</ns0:Computer>
+      <ns0:Security UserID="" />
+    </ns0:System>
+    <ns0:EventData>
+      <ns0:Data Name="SubjectUserSid">S-1-5-21-1111111111-2222222222-3333333333-1001</ns0:Data>
+      <ns0:Data Name="SubjectUserName">LabUser</ns0:Data>
+      <ns0:Data Name="SubjectDomainName">LAB-HOST-01</ns0:Data>
+      <ns0:Data Name="SubjectLogonId">0x0000000000044871</ns0:Data>
+      <ns0:Data Name="NewProcessId">0x0000000000000ea8</ns0:Data>
+      <ns0:Data Name="NewProcessName">C:\Windows\System32\systeminfo.exe</ns0:Data>
+      <ns0:Data Name="TokenElevationType">%%1937</ns0:Data>
+      <ns0:Data Name="ProcessId">0x0000000000000940</ns0:Data>
+      <ns0:Data Name="CommandLine">"C:\WINDOWS\system32\systeminfo.exe"</ns0:Data>
+      <ns0:Data Name="TargetUserSid">S-1-0-0</ns0:Data>
+      <ns0:Data Name="TargetUserName">-</ns0:Data>
+      <ns0:Data Name="TargetDomainName">-</ns0:Data>
+      <ns0:Data Name="TargetLogonId">0x0000000000000000</ns0:Data>
+      <ns0:Data Name="ParentProcessName">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</ns0:Data>
+      <ns0:Data Name="MandatoryLabel">S-1-16-12288</ns0:Data>
+    </ns0:EventData>
+  </ns0:Event>
+  <ns0:Event>
+    <ns0:System>
+      <ns0:Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <ns0:EventID Qualifiers="">4688</ns0:EventID>
+      <ns0:Version>2</ns0:Version>
+      <ns0:Level>0</ns0:Level>
+      <ns0:Task>13312</ns0:Task>
+      <ns0:Opcode>0</ns0:Opcode>
+      <ns0:Keywords>0x8020000000000000</ns0:Keywords>
+      <ns0:TimeCreated SystemTime="2026-11-23 15:38:04.366541+00:00" />
+      <ns0:EventRecordID>2164</ns0:EventRecordID>
+      <ns0:Correlation ActivityID="" RelatedActivityID="" />
+      <ns0:Execution ProcessID="4" ThreadID="108" />
+      <ns0:Channel>Security</ns0:Channel>
+      <ns0:Computer>LAB-HOST-01</ns0:Computer>
+      <ns0:Security UserID="" />
+    </ns0:System>
+    <ns0:EventData>
+      <ns0:Data Name="SubjectUserSid">S-1-5-21-1111111111-2222222222-3333333333-1001</ns0:Data>
+      <ns0:Data Name="SubjectUserName">LabUser</ns0:Data>
+      <ns0:Data Name="SubjectDomainName">LAB-HOST-01</ns0:Data>
+      <ns0:Data Name="SubjectLogonId">0x0000000000044871</ns0:Data>
+      <ns0:Data Name="NewProcessId">0x00000000000002f0</ns0:Data>
+      <ns0:Data Name="NewProcessName">C:\Windows\System32\net.exe</ns0:Data>
+      <ns0:Data Name="TokenElevationType">%%1937</ns0:Data>
+      <ns0:Data Name="ProcessId">0x0000000000000940</ns0:Data>
+      <ns0:Data Name="CommandLine">"C:\WINDOWS\system32\net.exe" user</ns0:Data>
+      <ns0:Data Name="TargetUserSid">S-1-0-0</ns0:Data>
+      <ns0:Data Name="TargetUserName">-</ns0:Data>
+      <ns0:Data Name="TargetDomainName">-</ns0:Data>
+      <ns0:Data Name="TargetLogonId">0x0000000000000000</ns0:Data>
+      <ns0:Data Name="ParentProcessName">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</ns0:Data>
+      <ns0:Data Name="MandatoryLabel">S-1-16-12288</ns0:Data>
+    </ns0:EventData>
+  </ns0:Event>
+  <ns0:Event>
+    <ns0:System>
+      <ns0:Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <ns0:EventID Qualifiers="">4688</ns0:EventID>
+      <ns0:Version>2</ns0:Version>
+      <ns0:Level>0</ns0:Level>
+      <ns0:Task>13312</ns0:Task>
+      <ns0:Opcode>0</ns0:Opcode>
+      <ns0:Keywords>0x8020000000000000</ns0:Keywords>
+      <ns0:TimeCreated SystemTime="2026-11-23 15:38:04.413191+00:00" />
+      <ns0:EventRecordID>2165</ns0:EventRecordID>
+      <ns0:Correlation ActivityID="" RelatedActivityID="" />
+      <ns0:Execution ProcessID="4" ThreadID="108" />
+      <ns0:Channel>Security</ns0:Channel>
+      <ns0:Computer>LAB-HOST-01</ns0:Computer>
+      <ns0:Security UserID="" />
+    </ns0:System>
+    <ns0:EventData>
+      <ns0:Data Name="SubjectUserSid">S-1-5-21-1111111111-2222222222-3333333333-1001</ns0:Data>
+      <ns0:Data Name="SubjectUserName">LabUser</ns0:Data>
+      <ns0:Data Name="SubjectDomainName">LAB-HOST-01</ns0:Data>
+      <ns0:Data Name="SubjectLogonId">0x0000000000044871</ns0:Data>
+      <ns0:Data Name="NewProcessId">0x0000000000000b84</ns0:Data>
+      <ns0:Data Name="NewProcessName">C:\Windows\System32\net1.exe</ns0:Data>
+      <ns0:Data Name="TokenElevationType">%%1937</ns0:Data>
+      <ns0:Data Name="ProcessId">0x00000000000002f0</ns0:Data>
+      <ns0:Data Name="CommandLine">C:\WINDOWS\system32\net1 user</ns0:Data>
+      <ns0:Data Name="TargetUserSid">S-1-0-0</ns0:Data>
+      <ns0:Data Name="TargetUserName">-</ns0:Data>
+      <ns0:Data Name="TargetDomainName">-</ns0:Data>
+      <ns0:Data Name="TargetLogonId">0x0000000000000000</ns0:Data>
+      <ns0:Data Name="ParentProcessName">C:\Windows\System32\net.exe</ns0:Data>
+      <ns0:Data Name="MandatoryLabel">S-1-16-12288</ns0:Data>
+    </ns0:EventData>
+  </ns0:Event>
+  <ns0:Event>
+    <ns0:System>
+      <ns0:Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <ns0:EventID Qualifiers="">4688</ns0:EventID>
+      <ns0:Version>2</ns0:Version>
+      <ns0:Level>0</ns0:Level>
+      <ns0:Task>13312</ns0:Task>
+      <ns0:Opcode>0</ns0:Opcode>
+      <ns0:Keywords>0x8020000000000000</ns0:Keywords>
+      <ns0:TimeCreated SystemTime="2026-11-23 15:38:13.165695+00:00" />
+      <ns0:EventRecordID>2166</ns0:EventRecordID>
+      <ns0:Correlation ActivityID="" RelatedActivityID="" />
+      <ns0:Execution ProcessID="4" ThreadID="52" />
+      <ns0:Channel>Security</ns0:Channel>
+      <ns0:Computer>LAB-HOST-01</ns0:Computer>
+      <ns0:Security UserID="" />
+    </ns0:System>
+    <ns0:EventData>
+      <ns0:Data Name="SubjectUserSid">S-1-5-21-1111111111-2222222222-3333333333-1001</ns0:Data>
+      <ns0:Data Name="SubjectUserName">LabUser</ns0:Data>
+      <ns0:Data Name="SubjectDomainName">LAB-HOST-01</ns0:Data>
+      <ns0:Data Name="SubjectLogonId">0x0000000000044871</ns0:Data>
+      <ns0:Data Name="NewProcessId">0x0000000000001820</ns0:Data>
+      <ns0:Data Name="NewProcessName">C:\Windows\System32\net.exe</ns0:Data>
+      <ns0:Data Name="TokenElevationType">%%1937</ns0:Data>
+      <ns0:Data Name="ProcessId">0x0000000000000940</ns0:Data>
+      <ns0:Data Name="CommandLine">"C:\WINDOWS\system32\net.exe" localgroup</ns0:Data>
+      <ns0:Data Name="TargetUserSid">S-1-0-0</ns0:Data>
+      <ns0:Data Name="TargetUserName">-</ns0:Data>
+      <ns0:Data Name="TargetDomainName">-</ns0:Data>
+      <ns0:Data Name="TargetLogonId">0x0000000000000000</ns0:Data>
+      <ns0:Data Name="ParentProcessName">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</ns0:Data>
+      <ns0:Data Name="MandatoryLabel">S-1-16-12288</ns0:Data>
+    </ns0:EventData>
+  </ns0:Event>
+  <ns0:Event>
+    <ns0:System>
+      <ns0:Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <ns0:EventID Qualifiers="">4688</ns0:EventID>
+      <ns0:Version>2</ns0:Version>
+      <ns0:Level>0</ns0:Level>
+      <ns0:Task>13312</ns0:Task>
+      <ns0:Opcode>0</ns0:Opcode>
+      <ns0:Keywords>0x8020000000000000</ns0:Keywords>
+      <ns0:TimeCreated SystemTime="2026-11-23 15:38:13.190306+00:00" />
+      <ns0:EventRecordID>2167</ns0:EventRecordID>
+      <ns0:Correlation ActivityID="" RelatedActivityID="" />
+      <ns0:Execution ProcessID="4" ThreadID="52" />
+      <ns0:Channel>Security</ns0:Channel>
+      <ns0:Computer>LAB-HOST-01</ns0:Computer>
+      <ns0:Security UserID="" />
+    </ns0:System>
+    <ns0:EventData>
+      <ns0:Data Name="SubjectUserSid">S-1-5-21-1111111111-2222222222-3333333333-1001</ns0:Data>
+      <ns0:Data Name="SubjectUserName">LabUser</ns0:Data>
+      <ns0:Data Name="SubjectDomainName">LAB-HOST-01</ns0:Data>
+      <ns0:Data Name="SubjectLogonId">0x0000000000044871</ns0:Data>
+      <ns0:Data Name="NewProcessId">0x0000000000000d48</ns0:Data>
+      <ns0:Data Name="NewProcessName">C:\Windows\System32\net1.exe</ns0:Data>
+      <ns0:Data Name="TokenElevationType">%%1937</ns0:Data>
+      <ns0:Data Name="ProcessId">0x0000000000001820</ns0:Data>
+      <ns0:Data Name="CommandLine">C:\WINDOWS\system32\net1 localgroup</ns0:Data>
+      <ns0:Data Name="TargetUserSid">S-1-0-0</ns0:Data>
+      <ns0:Data Name="TargetUserName">-</ns0:Data>
+      <ns0:Data Name="TargetDomainName">-</ns0:Data>
+      <ns0:Data Name="TargetLogonId">0x0000000000000000</ns0:Data>
+      <ns0:Data Name="ParentProcessName">C:\Windows\System32\net.exe</ns0:Data>
+      <ns0:Data Name="MandatoryLabel">S-1-16-12288</ns0:Data>
+    </ns0:EventData>
+  </ns0:Event>
+  <ns0:Event>
+    <ns0:System>
+      <ns0:Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <ns0:EventID Qualifiers="">4688</ns0:EventID>
+      <ns0:Version>2</ns0:Version>
+      <ns0:Level>0</ns0:Level>
+      <ns0:Task>13312</ns0:Task>
+      <ns0:Opcode>0</ns0:Opcode>
+      <ns0:Keywords>0x8020000000000000</ns0:Keywords>
+      <ns0:TimeCreated SystemTime="2026-11-23 15:38:26.936644+00:00" />
+      <ns0:EventRecordID>2168</ns0:EventRecordID>
+      <ns0:Correlation ActivityID="" RelatedActivityID="" />
+      <ns0:Execution ProcessID="4" ThreadID="52" />
+      <ns0:Channel>Security</ns0:Channel>
+      <ns0:Computer>LAB-HOST-01</ns0:Computer>
+      <ns0:Security UserID="" />
+    </ns0:System>
+    <ns0:EventData>
+      <ns0:Data Name="SubjectUserSid">S-1-5-21-1111111111-2222222222-3333333333-1001</ns0:Data>
+      <ns0:Data Name="SubjectUserName">LabUser</ns0:Data>
+      <ns0:Data Name="SubjectDomainName">LAB-HOST-01</ns0:Data>
+      <ns0:Data Name="SubjectLogonId">0x0000000000044871</ns0:Data>
+      <ns0:Data Name="NewProcessId">0x0000000000001320</ns0:Data>
+      <ns0:Data Name="NewProcessName">C:\Windows\System32\nltest.exe</ns0:Data>
+      <ns0:Data Name="TokenElevationType">%%1937</ns0:Data>
+      <ns0:Data Name="ProcessId">0x0000000000000940</ns0:Data>
+      <ns0:Data Name="CommandLine">"C:\WINDOWS\system32\nltest.exe" /domain_trusts</ns0:Data>
+      <ns0:Data Name="TargetUserSid">S-1-0-0</ns0:Data>
+      <ns0:Data Name="TargetUserName">-</ns0:Data>
+      <ns0:Data Name="TargetDomainName">-</ns0:Data>
+      <ns0:Data Name="TargetLogonId">0x0000000000000000</ns0:Data>
+      <ns0:Data Name="ParentProcessName">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</ns0:Data>
+      <ns0:Data Name="MandatoryLabel">S-1-16-12288</ns0:Data>
+    </ns0:EventData>
+  </ns0:Event>
+  <ns0:Event>
+    <ns0:System>
+      <ns0:Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <ns0:EventID Qualifiers="">4688</ns0:EventID>
+      <ns0:Version>2</ns0:Version>
+      <ns0:Level>0</ns0:Level>
+      <ns0:Task>13312</ns0:Task>
+      <ns0:Opcode>0</ns0:Opcode>
+      <ns0:Keywords>0x8020000000000000</ns0:Keywords>
+      <ns0:TimeCreated SystemTime="2026-11-23 16:02:48.720232+00:00" />
+      <ns0:EventRecordID>2245</ns0:EventRecordID>
+      <ns0:Correlation ActivityID="" RelatedActivityID="" />
+      <ns0:Execution ProcessID="4" ThreadID="4884" />
+      <ns0:Channel>Security</ns0:Channel>
+      <ns0:Computer>LAB-HOST-01</ns0:Computer>
+      <ns0:Security UserID="" />
+    </ns0:System>
+    <ns0:EventData>
+      <ns0:Data Name="SubjectUserSid">S-1-5-21-1111111111-2222222222-3333333333-1001</ns0:Data>
+      <ns0:Data Name="SubjectUserName">LabUser</ns0:Data>
+      <ns0:Data Name="SubjectDomainName">LAB-HOST-01</ns0:Data>
+      <ns0:Data Name="SubjectLogonId">0x0000000000044871</ns0:Data>
+      <ns0:Data Name="NewProcessId">0x0000000000000678</ns0:Data>
+      <ns0:Data Name="NewProcessName">C:\Windows\System32\net.exe</ns0:Data>
+      <ns0:Data Name="TokenElevationType">%%1937</ns0:Data>
+      <ns0:Data Name="ProcessId">0x000000000000166c</ns0:Data>
+      <ns0:Data Name="CommandLine">"C:\WINDOWS\system32\net.exe" group</ns0:Data>
+      <ns0:Data Name="TargetUserSid">S-1-0-0</ns0:Data>
+      <ns0:Data Name="TargetUserName">-</ns0:Data>
+      <ns0:Data Name="TargetDomainName">-</ns0:Data>
+      <ns0:Data Name="TargetLogonId">0x0000000000000000</ns0:Data>
+      <ns0:Data Name="ParentProcessName">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</ns0:Data>
+      <ns0:Data Name="MandatoryLabel">S-1-16-12288</ns0:Data>
+    </ns0:EventData>
+  </ns0:Event>
+  <ns0:Event>
+    <ns0:System>
+      <ns0:Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <ns0:EventID Qualifiers="">4688</ns0:EventID>
+      <ns0:Version>2</ns0:Version>
+      <ns0:Level>0</ns0:Level>
+      <ns0:Task>13312</ns0:Task>
+      <ns0:Opcode>0</ns0:Opcode>
+      <ns0:Keywords>0x8020000000000000</ns0:Keywords>
+      <ns0:TimeCreated SystemTime="2026-11-23 16:02:48.961012+00:00" />
+      <ns0:EventRecordID>2246</ns0:EventRecordID>
+      <ns0:Correlation ActivityID="" RelatedActivityID="" />
+      <ns0:Execution ProcessID="4" ThreadID="4884" />
+      <ns0:Channel>Security</ns0:Channel>
+      <ns0:Computer>LAB-HOST-01</ns0:Computer>
+      <ns0:Security UserID="" />
+    </ns0:System>
+    <ns0:EventData>
+      <ns0:Data Name="SubjectUserSid">S-1-5-21-1111111111-2222222222-3333333333-1001</ns0:Data>
+      <ns0:Data Name="SubjectUserName">LabUser</ns0:Data>
+      <ns0:Data Name="SubjectDomainName">LAB-HOST-01</ns0:Data>
+      <ns0:Data Name="SubjectLogonId">0x0000000000044871</ns0:Data>
+      <ns0:Data Name="NewProcessId">0x0000000000001614</ns0:Data>
+      <ns0:Data Name="NewProcessName">C:\Windows\System32\net1.exe</ns0:Data>
+      <ns0:Data Name="TokenElevationType">%%1937</ns0:Data>
+      <ns0:Data Name="ProcessId">0x0000000000000678</ns0:Data>
+      <ns0:Data Name="CommandLine">C:\WINDOWS\system32\net1 group</ns0:Data>
+      <ns0:Data Name="TargetUserSid">S-1-0-0</ns0:Data>
+      <ns0:Data Name="TargetUserName">-</ns0:Data>
+      <ns0:Data Name="TargetDomainName">-</ns0:Data>
+      <ns0:Data Name="TargetLogonId">0x0000000000000000</ns0:Data>
+      <ns0:Data Name="ParentProcessName">C:\Windows\System32\net.exe</ns0:Data>
+      <ns0:Data Name="MandatoryLabel">S-1-16-12288</ns0:Data>
+    </ns0:EventData>
+  </ns0:Event>
+  <ns0:Event>
+    <ns0:System>
+      <ns0:Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <ns0:EventID Qualifiers="">4688</ns0:EventID>
+      <ns0:Version>2</ns0:Version>
+      <ns0:Level>0</ns0:Level>
+      <ns0:Task>13312</ns0:Task>
+      <ns0:Opcode>0</ns0:Opcode>
+      <ns0:Keywords>0x8020000000000000</ns0:Keywords>
+      <ns0:TimeCreated SystemTime="2026-11-23 16:03:05.800564+00:00" />
+      <ns0:EventRecordID>2247</ns0:EventRecordID>
+      <ns0:Correlation ActivityID="" RelatedActivityID="" />
+      <ns0:Execution ProcessID="4" ThreadID="4884" />
+      <ns0:Channel>Security</ns0:Channel>
+      <ns0:Computer>LAB-HOST-01</ns0:Computer>
+      <ns0:Security UserID="" />
+    </ns0:System>
+    <ns0:EventData>
+      <ns0:Data Name="SubjectUserSid">S-1-5-21-1111111111-2222222222-3333333333-1001</ns0:Data>
+      <ns0:Data Name="SubjectUserName">LabUser</ns0:Data>
+      <ns0:Data Name="SubjectDomainName">LAB-HOST-01</ns0:Data>
+      <ns0:Data Name="SubjectLogonId">0x0000000000044871</ns0:Data>
+      <ns0:Data Name="NewProcessId">0x0000000000000c48</ns0:Data>
+      <ns0:Data Name="NewProcessName">C:\Windows\System32\net.exe</ns0:Data>
+      <ns0:Data Name="TokenElevationType">%%1937</ns0:Data>
+      <ns0:Data Name="ProcessId">0x000000000000166c</ns0:Data>
+      <ns0:Data Name="CommandLine">"C:\WINDOWS\system32\net.exe" localgroup administrators</ns0:Data>
+      <ns0:Data Name="TargetUserSid">S-1-0-0</ns0:Data>
+      <ns0:Data Name="TargetUserName">-</ns0:Data>
+      <ns0:Data Name="TargetDomainName">-</ns0:Data>
+      <ns0:Data Name="TargetLogonId">0x0000000000000000</ns0:Data>
+      <ns0:Data Name="ParentProcessName">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</ns0:Data>
+      <ns0:Data Name="MandatoryLabel">S-1-16-12288</ns0:Data>
+    </ns0:EventData>
+  </ns0:Event>
+  <ns0:Event>
+    <ns0:System>
+      <ns0:Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <ns0:EventID Qualifiers="">4688</ns0:EventID>
+      <ns0:Version>2</ns0:Version>
+      <ns0:Level>0</ns0:Level>
+      <ns0:Task>13312</ns0:Task>
+      <ns0:Opcode>0</ns0:Opcode>
+      <ns0:Keywords>0x8020000000000000</ns0:Keywords>
+      <ns0:TimeCreated SystemTime="2026-11-23 16:03:05.827335+00:00" />
+      <ns0:EventRecordID>2248</ns0:EventRecordID>
+      <ns0:Correlation ActivityID="" RelatedActivityID="" />
+      <ns0:Execution ProcessID="4" ThreadID="4884" />
+      <ns0:Channel>Security</ns0:Channel>
+      <ns0:Computer>LAB-HOST-01</ns0:Computer>
+      <ns0:Security UserID="" />
+    </ns0:System>
+    <ns0:EventData>
+      <ns0:Data Name="SubjectUserSid">S-1-5-21-1111111111-2222222222-3333333333-1001</ns0:Data>
+      <ns0:Data Name="SubjectUserName">LabUser</ns0:Data>
+      <ns0:Data Name="SubjectDomainName">LAB-HOST-01</ns0:Data>
+      <ns0:Data Name="SubjectLogonId">0x0000000000044871</ns0:Data>
+      <ns0:Data Name="NewProcessId">0x0000000000001138</ns0:Data>
+      <ns0:Data Name="NewProcessName">C:\Windows\System32\net1.exe</ns0:Data>
+      <ns0:Data Name="TokenElevationType">%%1937</ns0:Data>
+      <ns0:Data Name="ProcessId">0x0000000000000c48</ns0:Data>
+      <ns0:Data Name="CommandLine">C:\WINDOWS\system32\net1 localgroup administrators</ns0:Data>
+      <ns0:Data Name="TargetUserSid">S-1-0-0</ns0:Data>
+      <ns0:Data Name="TargetUserName">-</ns0:Data>
+      <ns0:Data Name="TargetDomainName">-</ns0:Data>
+      <ns0:Data Name="TargetLogonId">0x0000000000000000</ns0:Data>
+      <ns0:Data Name="ParentProcessName">C:\Windows\System32\net.exe</ns0:Data>
+      <ns0:Data Name="MandatoryLabel">S-1-16-12288</ns0:Data>
+    </ns0:EventData>
+  </ns0:Event>
+  <ns0:Event>
+    <ns0:System>
+      <ns0:Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <ns0:EventID Qualifiers="">4688</ns0:EventID>
+      <ns0:Version>2</ns0:Version>
+      <ns0:Level>0</ns0:Level>
+      <ns0:Task>13312</ns0:Task>
+      <ns0:Opcode>0</ns0:Opcode>
+      <ns0:Keywords>0x8020000000000000</ns0:Keywords>
+      <ns0:TimeCreated SystemTime="2026-11-23 16:03:15.944277+00:00" />
+      <ns0:EventRecordID>2249</ns0:EventRecordID>
+      <ns0:Correlation ActivityID="" RelatedActivityID="" />
+      <ns0:Execution ProcessID="4" ThreadID="252" />
+      <ns0:Channel>Security</ns0:Channel>
+      <ns0:Computer>LAB-HOST-01</ns0:Computer>
+      <ns0:Security UserID="" />
+    </ns0:System>
+    <ns0:EventData>
+      <ns0:Data Name="SubjectUserSid">S-1-5-21-1111111111-2222222222-3333333333-1001</ns0:Data>
+      <ns0:Data Name="SubjectUserName">LabUser</ns0:Data>
+      <ns0:Data Name="SubjectDomainName">LAB-HOST-01</ns0:Data>
+      <ns0:Data Name="SubjectLogonId">0x0000000000044871</ns0:Data>
+      <ns0:Data Name="NewProcessId">0x00000000000009f4</ns0:Data>
+      <ns0:Data Name="NewProcessName">C:\Windows\System32\net.exe</ns0:Data>
+      <ns0:Data Name="TokenElevationType">%%1937</ns0:Data>
+      <ns0:Data Name="ProcessId">0x000000000000166c</ns0:Data>
+      <ns0:Data Name="CommandLine">"C:\WINDOWS\system32\net.exe" user LabUser</ns0:Data>
+      <ns0:Data Name="TargetUserSid">S-1-0-0</ns0:Data>
+      <ns0:Data Name="TargetUserName">-</ns0:Data>
+      <ns0:Data Name="TargetDomainName">-</ns0:Data>
+      <ns0:Data Name="TargetLogonId">0x0000000000000000</ns0:Data>
+      <ns0:Data Name="ParentProcessName">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</ns0:Data>
+      <ns0:Data Name="MandatoryLabel">S-1-16-12288</ns0:Data>
+    </ns0:EventData>
+  </ns0:Event>
+  <ns0:Event>
+    <ns0:System>
+      <ns0:Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <ns0:EventID Qualifiers="">4688</ns0:EventID>
+      <ns0:Version>2</ns0:Version>
+      <ns0:Level>0</ns0:Level>
+      <ns0:Task>13312</ns0:Task>
+      <ns0:Opcode>0</ns0:Opcode>
+      <ns0:Keywords>0x8020000000000000</ns0:Keywords>
+      <ns0:TimeCreated SystemTime="2026-11-23 16:03:15.976170+00:00" />
+      <ns0:EventRecordID>2250</ns0:EventRecordID>
+      <ns0:Correlation ActivityID="" RelatedActivityID="" />
+      <ns0:Execution ProcessID="4" ThreadID="252" />
+      <ns0:Channel>Security</ns0:Channel>
+      <ns0:Computer>LAB-HOST-01</ns0:Computer>
+      <ns0:Security UserID="" />
+    </ns0:System>
+    <ns0:EventData>
+      <ns0:Data Name="SubjectUserSid">S-1-5-21-1111111111-2222222222-3333333333-1001</ns0:Data>
+      <ns0:Data Name="SubjectUserName">LabUser</ns0:Data>
+      <ns0:Data Name="SubjectDomainName">LAB-HOST-01</ns0:Data>
+      <ns0:Data Name="SubjectLogonId">0x0000000000044871</ns0:Data>
+      <ns0:Data Name="NewProcessId">0x0000000000000ea8</ns0:Data>
+      <ns0:Data Name="NewProcessName">C:\Windows\System32\net1.exe</ns0:Data>
+      <ns0:Data Name="TokenElevationType">%%1937</ns0:Data>
+      <ns0:Data Name="ProcessId">0x00000000000009f4</ns0:Data>
+      <ns0:Data Name="CommandLine">C:\WINDOWS\system32\net1 user LabUser</ns0:Data>
+      <ns0:Data Name="TargetUserSid">S-1-0-0</ns0:Data>
+      <ns0:Data Name="TargetUserName">-</ns0:Data>
+      <ns0:Data Name="TargetDomainName">-</ns0:Data>
+      <ns0:Data Name="TargetLogonId">0x0000000000000000</ns0:Data>
+      <ns0:Data Name="ParentProcessName">C:\Windows\System32\net.exe</ns0:Data>
+      <ns0:Data Name="MandatoryLabel">S-1-16-12288</ns0:Data>
+    </ns0:EventData>
+  </ns0:Event>
+</Events>

@@ -1,13 +1,15 @@
 title: Windows Reconnaissance Commands Detection
 id: 82309d72-38a3-4e85-9c5f-aac6f3417bfe
 status: experimental
-description: Detects execution of common Windows commands associated with user, group, system and network reconnaissance.
+description: Detects execution of common Windows commands associated with user, group, system, network and domain reconnaissance.
 references:
   - https://attack.mitre.org/techniques/T1033/
   - https://attack.mitre.org/techniques/T1016/
   - https://attack.mitre.org/techniques/T1082/
   - https://attack.mitre.org/techniques/T1087/
   - https://attack.mitre.org/techniques/T1069/
+  - https://attack.mitre.org/techniques/T1482/
+  - https://attack.mitre.org/techniques/T1018/
 author: Francis Fabrizi
 date: 2026-11-22
 tags:
@@ -17,6 +19,8 @@ tags:
   - attack.t1082
   - attack.t1087
   - attack.t1069
+  - attack.t1482
+  - attack.t1018
 
 logsource:
   category: process_creation
@@ -27,7 +31,6 @@ detection:
     Image|endswith:
       - '\whoami.exe'
       - '\ipconfig.exe'
-      - '\nltest.exe'
       - '\systeminfo.exe'
 
   selection_net_recon:
@@ -37,11 +40,30 @@ detection:
       - ' group'
       - ' localgroup'
 
-  condition: 1 of selection_*
+  selection_net1_direct:
+    Image|endswith: '\net1.exe'
+    CommandLine|contains:
+      - ' user'
+      - ' group'
+      - ' localgroup'
+
+  filter_net1_child:
+    ParentImage|endswith: '\net.exe'
+
+  selection_nltest:
+    Image|endswith: '\nltest.exe'
+    CommandLine|contains:
+      - '/domain_trusts'
+      - '/trusted_domains'
+      - '/dclist'
+      - '/dsgetdc:'
+
+  condition: selection_recon_binaries or selection_net_recon or (selection_net1_direct and not filter_net1_child) or selection_nltest
 
 falsepositives:
   - Legitimate IT administrator activity
   - Helpdesk troubleshooting scripts
   - Asset inventory and CMDB tools
+  - Approved Active Directory discovery and administration
 
 level: low

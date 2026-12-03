@@ -1,193 +1,260 @@
-# Windows Reconnaissance Commands Detection
+# Windows Reconnaissance Behavioural Detection
 
 ## 1. Overview
 
-This project demonstrates the development and validation of a Sigma detection rule designed to identify Windows reconnaissance activity.
+This project demonstrates the development of a Windows reconnaissance detection using Sigma, Python and SIEM-specific query languages.
 
-The detection focuses on commonly used Windows commands that can help an attacker enumerate user accounts, gather system information and discover network configurations.
+The detection identifies execution of commonly abused Windows utilities associated with user enumeration, system discovery, network discovery and Active Directory reconnaissance.
 
-The rule is written in vendor-neutral Sigma YAML and converted into Splunk SPL using the Splunk Common Information Model (CIM) pipeline.
+The project separates detection into two layers:
 
-## 2. Detection Objective
+1. **Event-level detection:** identifies individual reconnaissance commands.
+2. **Behavioural correlation:** groups reconnaissance activity by hostname and username to identify multiple discovery techniques within a defined time window.
 
-Identify execution of the following Windows commands:
+Implementations and supporting files are provided for:
 
-| Command          | Purpose                                           |
-| ---------------- | ------------------------------------------------- |
-| `whoami.exe`     | Identify the current user and security context    |
-| `ipconfig.exe`   | Discover network configuration                    |
-| `nltest.exe`     | Enumerate domain and Active Directory information |
-| `systeminfo.exe` | Gather operating system and system details        |
-| `net.exe`        | Enumerate users, groups and local groups          |
+- Sigma
+- Python behavioural correlation
+- Splunk
+- Microsoft Sentinel
+- Elastic Security
 
-These commands are legitimate administrative tools. However, their execution can also form part of attacker reconnaissance following initial access.
+The Python implementation is currently the validated behavioural correlation reference.
+
+## 2. Detection Objectives
+
+The detection focuses on the following Windows utilities:
+
+| Command | Detection purpose |
+|---|---|
+| `whoami.exe` | Identify the current user and security context |
+| `ipconfig.exe` | Discover network configuration |
+| `systeminfo.exe` | Gather operating system and system information |
+| `net.exe` | Enumerate users and groups |
+| `net1.exe` | Enumerate users and groups |
+| `nltest.exe` | Discover Active Directory domain information and domain controllers |
+
+### Command-line conditions
+
+**net.exe and net1.exe**
+
+- `user`
+- `group`
+- `localgroup`
+
+**nltest.exe**
+
+- `/domain_trusts`
+- `/trusted_domains`
+- `/dclist`
+- `/dsgetdc:`
+
+The Python implementation uses token-based command-line classification for `net.exe` and `net1.exe`.
 
 ## 3. MITRE ATT&CK Mapping
 
-| Technique | Name                                   | Relevant Activity                      |
-| --------- | -------------------------------------- | -------------------------------------- |
-| T1087     | Account Discovery                      | User and group enumeration             |
-| T1082     | System Information Discovery           | Gathering operating system information |
-| T1016     | System Network Configuration Discovery | Discovering network configuration      |
+| Technique | Name | Detection coverage |
+|---|---|---|
+| T1033 | System Owner/User Discovery | `whoami.exe` |
+| T1016 | System Network Configuration Discovery | `ipconfig.exe` |
+| T1082 | System Information Discovery | `systeminfo.exe` |
+| T1087 | Account Discovery | `net user`, `net1 user` |
+| T1069 | Permission Groups Discovery | `net group`, `net localgroup` |
+| T1482 | Domain Trust Discovery | `nltest /domain_trusts`, `/trusted_domains` |
+| T1018 | Remote System Discovery | `nltest /dclist`, `/dsgetdc:` |
 
-Reference: [MITRE ATT&CK](https://attack.mitre.org/)
+Reference: https://attack.mitre.org/
 
-## 4. Detection Logic
+## 4. Detection Architecture
 
-The Sigma rule uses Windows process creation telemetry.
+### Layer 1: Event-level detection
 
-It identifies:
+The Sigma rule identifies individual process creation events associated with reconnaissance activity.
 
-* Execution of selected reconnaissance binaries.
-* Execution of `net.exe` with command-line arguments associated with user and group enumeration.
+**File:**
 
-The detection uses the following Sigma condition:
+`sigma/windows-recon-commands.yml`
 
-`1 of selection_*`
+Log source:
 
-This means an event matching any of the defined selection blocks will trigger the rule.
+- Product: Windows
+- Category: Process Creation
 
-## 5. Splunk Implementation
+The rule includes selections for reconnaissance binaries, `net.exe`, direct `net1.exe` execution and `nltest.exe`.
 
-The Sigma rule was converted into Splunk SPL using the `splunk_cim` processing pipeline.
+A parent-process filter is included to exclude `net1.exe` child executions associated with `net.exe`.
 
-**Output fields:**
+The Sigma rule has passed `sigma check`:
 
-* `Processes.process_path`
-* `Processes.process`
+- Errors: 0
+- Condition errors: 0
+- Issues: 0
 
-These fields correspond to the CIM process data model.
+**Field mapping consideration:** The Windows XML export uses `ParentProcessName`. The Sigma rule uses the normalised `ParentImage` field. The mapping must be confirmed in the target backend before relying on this filter.
 
-The converted query is available in:
+Sigma is used for event-level detection. It does not implement the behavioural correlation described below.
 
-`splunk-output.txt`
+### Layer 2: Python behavioural correlation
 
-**Conversion command:**
+The Python implementation processes Windows Event ID 4688 XML process creation data.
 
-```bash
-sigma convert -t splunk -p splunk_cim Sigma-Rules/Windows-Recon-Commands/windows-recon-commands.yml
-```
+**Script:** `recon_correlation_v2.py`
 
-The query assumes that relevant endpoint process telemetry is available and correctly mapped to the Splunk CIM data model.
+Correlation parameters:
 
-## 6. Microsoft Sentinel Implementation
+| Parameter | Value |
+|---|---|
+| Grouping fields | Hostname and username |
+| Window type | Sliding |
+| Window duration | 300 seconds |
+| Minimum distinct categories | 3 |
+| net.exe/net1.exe child suppression | PID relationship and maximum 1-second difference |
 
-A Microsoft Sentinel equivalent was developed using Kusto Query Language (KQL).
+The implementation classifies reconnaissance events into six categories:
 
-**Data source:**
-- Table: `SecurityEvent`
-- Event ID: `4688` – Process Creation
+- System Owner/User Discovery
+- System Network Configuration Discovery
+- System Information Discovery
+- Account Discovery
+- Permission Groups Discovery
+- Domain Trust Discovery
 
-**Detection logic:**
+The deduplication logic suppresses a `net1.exe` event when its parent PID matches a recorded `net.exe` process on the same host and the execution time difference is no more than one second.
 
-The query identifies execution of the same reconnaissance commands as the Sigma rule, including user and group enumeration through `net.exe`.
+Direct `net1.exe` executions are retained.
 
-**Fields analysed:**
-- `NewProcessName`
-- `CommandLine`
-- `SubjectUserName`
-- `Computer`
-- `TimeGenerated`
+## 5. Validation and Test Results
 
-**Query file:**
+### Anonymised Windows Event ID 4688 test dataset
 
-`windows-recon-commands.kql`
+The Python implementation was executed against an anonymised XML dataset containing 14 selected reconnaissance events extracted from a larger 302-event Windows Security log export.
 
-**Telemetry requirements:**
+Hostname, username and SID values have been anonymised.
 
-Windows process creation auditing must be enabled. The policy **Include command line in process creation events** must also be enabled to capture command-line arguments.
+| Metric | Result |
+|---|---:|
+| Raw reconnaissance events | 14 |
+| Unique reconnaissance actions | 9 |
+| Correlation alerts | 1 |
+| Distinct categories in alert | 6 |
+| Correlation window | 300 seconds |
 
-The workspace must ingest the relevant Windows Security Events into the `SecurityEvent` table.
+The nine unique actions were classified successfully. Five `net1.exe` child events were suppressed through PID-based deduplication.
 
-**Validation status:** KQL query written but not yet tested against live Sentinel telemetry.## 6. Validation
+The resulting alert contained six distinct reconnaissance categories within the five-minute window.
 
-The Sigma rule was validated locally using pySigma.
+### Synthetic burst test
 
-## 7. Elastic Security Implementation
+A separate test adds three synthetic events within 40 seconds:
 
-An Elastic Security equivalent was developed using Kibana Query Language (KQL).
+| Event | Category |
+|---|---|
+| Direct `net1.exe user` | Account Discovery |
+| `whoami.exe` | System Owner/User Discovery |
+| `ipconfig.exe` | System Network Configuration Discovery |
 
-**Platform:**
-- Elastic Security
-- Kibana Query Language (KQL)
-- Elastic Common Schema (ECS)
-
-**Detection logic:**
-
-The query identifies execution of the same reconnaissance commands covered by the Sigma rule, including user and group enumeration through `net.exe`.
-
-**Fields analysed:**
-- `event.category`
-- `event.type`
-- `process.name`
-- `process.args`
-
-**Query file:**
-
-`elastic-recon-detection.kql`
-
-**Implementation requirements:**
-
-The Elastic environment must collect process creation telemetry and populate the relevant ECS fields.
-
-The query is designed for use as a KQL filter within an Elastic Security detection rule.
-
-**Validation status:** Query written but not yet tested against live Elastic telemetry.
-
-## 8. Validation
-
-Validation covered:
-
-* YAML parsing.
-* Sigma rule parsing.
-* Available registered pySigma validators.
-
-**Result:** Passed with no validation findings.
-
-The Splunk conversion also completed successfully.
-
-Note: Successful parsing and conversion do not establish detection effectiveness. Further testing against representative endpoint telemetry is required.
-
-## 9. Potential False Positives
-
-Legitimate activity may trigger this detection, including:
-
-* IT administrator troubleshooting.
-* Helpdesk support activity.
-* System inventory tools.
-* Automated asset discovery.
-* Configuration management scripts.
-
-Additional investigation should consider the user account, parent process, command-line arguments, host role and surrounding activity.
-
-## 10. Limitations and Future Improvements
-
-Current limitations:
-
-* The rule detects command execution rather than malicious intent.
-* Legitimate administrative activity may generate alerts.
-* Detection depends on suitable Windows process creation telemetry.
-* The Splunk implementation depends on CIM field mappings and data model availability.
-* No production detection effectiveness has yet been established.
-
-Potential improvements:
-
-* Add parent-process and user-context analysis.
-* Develop additional correlation logic for sequences of reconnaissance commands.
-* Test against representative Windows event telemetry.
-* Develop a Microsoft Sentinel KQL equivalent.
-* Tune detection logic based on observed false positives.
-
-## 11. Development and Attribution
-
-This project builds on practical detection engineering training and hands-on exercises.
-
-The rule has been independently documented, validated and converted into a Splunk CIM-oriented implementation for this portfolio.
-
-Training source: TryHackMe.
-
-## 12. Disclaimer
-
-This detection is experimental and intended for educational and professional development purposes.
-
-It should be tested and tuned against the target environment before being considered for production deployment.
+The test verifies that direct `net1.exe` execution survives deduplication and contributes to a second correlation alert.
+
+Expected result:
+
+- Original dataset: 1 alert
+- Synthetic burst: 1 additional alert
+- Combined result: 2 alerts
+
+### Automated tests
+
+| Test | Result |
+|---|---:|
+| Classifier edge-case tests | 14 passed |
+| Synthetic burst test | 1 passed |
+| Python syntax compilation | Passed |
+| Sigma validation | 0 errors, 0 condition errors, 0 issues |
+
+Test files:
+
+- `tests/test_classifier.py`
+- `tests/test_synthetic_burst.py`
+- `tests/expected_results.md`
+
+## 6. SIEM Implementations
+
+Platform-specific event-level queries are provided in the following locations:
+
+| Platform | File |
+|---|---|
+| Splunk SPL | `spl/windows-recon-commands.spl` |
+| Splunk Security | `spl/windows-recon-commands-security.spl` |
+| Splunk Sigma conversion output | `splunk/splunk-output.txt` |
+| Microsoft Sentinel | `sentinel/windows-recon-commands.kql` |
+| Elastic Security | `elastic/windows-recon-commands.kql` |
+
+The event-level implementations cover the six reconnaissance categories and include direct `net1.exe` execution.
+
+The Sigma-to-Splunk conversion also includes a parent-process exclusion for `net1.exe` events launched by `net.exe`. The effectiveness of this exclusion depends on the available CIM field mappings.
+
+These files currently provide event-level detection logic. Behavioural correlation remains implemented and tested only in Python.
+
+The following behavioural correlation requirements remain to be implemented and validated in each SIEM:
+
+- Group events by hostname and username.
+- Apply a five-minute sliding window.
+- Require at least three distinct reconnaissance categories.
+- Suppress duplicate `net1.exe` child events using reliable parent-child process relationships.
+- Preserve direct `net1.exe` execution.
+
+**Validation limitation:** The SPL, Microsoft Sentinel KQL and Elastic implementations have not yet been executed against the Windows Event ID 4688 test dataset. The Python results must not be interpreted as validation of those platform-specific queries.
+
+## 7. Known Detection Gap: Low-and-Slow Reconnaissance
+
+The original dataset contains a second reconnaissance burst approximately 24 minutes after the first.
+
+This later activity contains only two distinct reconnaissance categories. It therefore does not meet the current requirement of at least three categories within a five-minute window.
+
+The activity does not generate a correlation alert.
+
+This is a known limitation of the current correlation strategy. Potential future improvements include:
+
+- Longer correlation horizons.
+- Secondary low-severity detections for repeated reconnaissance.
+- Risk scoring across multiple time windows.
+- Additional context from process ancestry and user activity.
+
+## 8. Validation Status
+
+| Component | Status | Notes |
+|---|---|---|
+| Python classifier | Validated | 14 automated tests passed |
+| Python deduplication and correlation | Validated | Original XML produced one alert |
+| Synthetic direct net1.exe burst | Validated | Second alert successfully generated |
+| Python syntax | Validated | Compilation passed |
+| Sigma syntax | Validated | No validation issues |
+| Sigma parent-field mapping | Pending | Confirm backend mapping for `ParentImage` |
+| Splunk event-level query | Pending | Syntax and data validation required |
+| Splunk behavioural correlation | Pending | Not yet implemented |
+| Sentinel event-level query | Pending | Not yet executed against dataset |
+| Sentinel behavioural correlation | Pending | Not yet implemented |
+| Elastic event-level query | Pending | Not yet executed against dataset |
+| Elastic behavioural correlation | Pending | Not yet implemented |
+| Test-data privacy review | Pending | Complete before committing exported data |
+
+## 9. Project Structure
+
+Windows-Recon-Commands/
+├── README.md
+├── recon_correlation_v2.py
+├── sigma/
+│   └── windows-recon-commands.yml
+├── spl/
+│   ├── windows-recon-commands.spl
+│   └── windows-recon-commands-security.spl
+├── splunk/
+│   └── splunk-output.txt
+├── sentinel/
+│   └── windows-recon-commands.kql
+├── elastic/
+│   └── windows-recon-commands.kql
+└── tests/
+    ├── Windows-Recon-4688.xml
+    ├── test_classifier.py
+    ├── test_synthetic_burst.py
+    └── expected_results.md
