@@ -235,7 +235,7 @@ This is a known limitation of the current correlation strategy. Potential future
 | Sentinel behavioural correlation | Pending | Not yet implemented |
 | Elastic event-level query | Pending | Not yet executed against dataset |
 | Elastic behavioural correlation | Pending | Not yet implemented |
-| Test-data privacy review | Pending | Complete before committing exported data |
+| Test-data privacy review | Complete | Hostname, username and SID replaced |
 
 ## 9. Project Structure
 
