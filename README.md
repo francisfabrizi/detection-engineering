@@ -16,7 +16,9 @@ Written and maintained by **Francis Fabrizi**, a SOC analyst working with Splunk
 
 | Directory | Description |
 |---|---|
-| `Sigma-Rules/` | Sigma detection rules, each with its platform queries and documentation |
+| `Sigma-Rules/` | Sigma detection rules, each with its platform queries, tests and documentation |
+| `Playbooks/` | Reference triage playbooks linked to the detections |
+| `Threat-Intel/` | Write-ups of public threat reports, turned into detection ideas |
 
 ## Current Projects
 
