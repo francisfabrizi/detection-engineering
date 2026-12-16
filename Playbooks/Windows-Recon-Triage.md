@@ -1,6 +1,6 @@
 # Triage Playbook: Windows Reconnaissance Commands
 
-**Status:** Draft reference playbook. Queries have not yet been run against lab data.
+**Status:** Draft reference playbook. The Splunk queries were tested in a home lab in December 2026. The KQL queries have not yet been run.
 **Linked detection:** [Windows Reconnaissance Commands](../Sigma-Rules/Windows-Recon-Commands/README.md)
 
 **Author:** Francis Fabrizi (Logiksec)
@@ -119,25 +119,42 @@ Logon types 3 (network) and 10 (remote interactive) from an unexpected source ad
 
 ### 4.6 Splunk equivalents
 
+These were tested in a home lab (December 2026) against a Windows 11 host with Security Event ID 4688 and command-line auditing, collected as the classic `WinEventLog` format. Replace the index, host and user with your own values. Field names depend on how the events are collected: with the XML format or a different add-on they will differ, so check one event before relying on these.
+
+Two things in the classic format are easy to get wrong:
+
+- **`Account_Name` holds two values.** The first is the account that started the process and the second is the account the new process runs as. For a user running commands, the first value is the user. For processes Windows starts during a logon, the first value is the computer account (for example `WS01$`) and the user is the second. Searching `Account_Name="user"` matches either value and returns a lot of system noise, so these queries take the first value.
+- **The parent process field is `Creator_Process_Name`.**
+
 Timeline:
 
 ```spl
-index=windows sourcetype="WinEventLog:Security" EventCode=4688 Computer="WORKSTATION01*" SubjectUserName="jsmith"
+index=wineventlog sourcetype=WinEventLog EventCode=4688 ComputerName="WS01*"
 earliest=-30m latest=+30m
-| table _time Computer SubjectUserName NewProcessName CommandLine ParentProcessName
+| eval Actor=mvindex(Account_Name,0)
+| where Actor="j.smith"
+| table _time ComputerName Actor New_Process_Name Process_Command_Line Creator_Process_Name
 | sort 0 _time
 ```
 
 Burst check:
 
 ```spl
-index=windows sourcetype="WinEventLog:Security" EventCode=4688 earliest=-24h
-| eval Image=lower(NewProcessName)
-| where match(Image, "\\\\(whoami|ipconfig|systeminfo|nltest|net1?)\\.exe$")
+index=wineventlog sourcetype=WinEventLog EventCode=4688 earliest=-24h
+| eval Actor=mvindex(Account_Name,0)
+| eval Tool=replace(lower(New_Process_Name),"^.*\\\\","")
+| eval Tool=if(Tool="net1.exe","net.exe",Tool)
+| where match(Tool,"^(whoami|ipconfig|systeminfo|nltest|net)\\.exe$")
 | bin _time span=5m
-| stats dc(Image) as ToolCount values(Image) as Tools count by _time Computer SubjectUserName
+| stats dc(Tool) as ToolCount values(Tool) as Tools count by _time ComputerName Actor
 | where ToolCount>=3
 ```
+
+Notes from testing:
+
+- The timeline returned every process the user started, including normal desktop activity such as the browser and OneDrive. The reconnaissance commands appear as `powershell.exe` children, so filter on the process name if the list is long.
+- Each `net` command also starts `net1.exe`. The first version of the burst check counted `net.exe` and `net1.exe` as two tools, which inflated the count, so the query above treats them as one.
+- `bin` uses fixed five-minute clock windows. In the test, eleven events in about two minutes were split across the 16:00 and 16:05 windows. Activity that straddles a boundary can therefore fall below the threshold or raise two separate alerts. The Python correlation in this repository uses a sliding window and raised one alert.
 
 ## 5. Decision guide
 
@@ -187,7 +204,8 @@ Record each confirmed false positive so the detection can be tuned, for example 
 
 - Command-line logging must be enabled for Event ID 4688 or the detection and these queries lose most of their value.
 - The detection has a known low-and-slow gap: reconnaissance spread over a long period will not trigger the correlation.
-- The queries above are drafts and have not been run against lab data.
+- The Splunk queries were tested on one host and one user in a small lab. The KQL queries have not been run.
+- The Splunk burst check uses fixed five-minute windows, so activity that crosses a window boundary can be split or missed.
 - Living-off-the-land activity is hard to separate from administration. Context decides the outcome, not the commands alone.
 
 ## 10. References
