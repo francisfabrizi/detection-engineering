@@ -2,9 +2,8 @@
 
 **Source report:** The DFIR Report, "From Bing Search to Ransomware: Bumblebee and AdaptixC2 Deliver Akira", 29 June 2026
 **Link:** https://thedfirreport.com/2026/06/29/from-bing-search-to-ransomware-bumblebee-and-adaptixc2-deliver-akira-3/
-
 **Write-up by:** Francis Fabrizi (Logiksec)
-**Status:** Draft. Detection ideas have not been tested.
+**Status:** Published. The detection ideas have not been tested.
 
 This is my own summary of a public report, written to find detection ideas. It is not a replacement for the original, which has the full evidence, timeline and indicators. Please read the original for the details.
 
