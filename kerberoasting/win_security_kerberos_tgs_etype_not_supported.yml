@@ -1,0 +1,28 @@
+title: Kerberos Service Ticket Refused - Encryption Type Not Supported
+id: 65f1fed2-4618-4ccd-abf8-50d6991ec671
+name: kerberos_tgs_etype_not_supported
+status: experimental
+description: |
+    Detects a Kerberos service ticket request refused by the domain controller with failure code
+    0xE (KDC_ERR_ETYPE_NOTSUPP). On domains hardened against RC4 (the default after the January 2026
+    Windows updates), Kerberoasting tools that ask only for RC4 tickets fail with this code.
+    On its own this can be a misconfigured legacy client; see the correlation rule for repeated failures.
+references:
+    - https://attack.mitre.org/techniques/T1558/003/
+    - https://support.microsoft.com/kb/5073381
+author: Francis Fabrizi (Logiksec)
+date: 2026-12-16
+tags:
+    - attack.credential-access
+    - attack.t1558.003
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4769
+        Status: '0xe'
+    condition: selection
+falsepositives:
+    - Legacy clients or appliances that only support RC4 or DES after RC4 has been disabled on the domain
+level: low

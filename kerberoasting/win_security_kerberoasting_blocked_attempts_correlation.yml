@@ -1,0 +1,28 @@
+title: Repeated Kerberos Service Ticket Refusals From One Source - Possible Blocked Kerberoasting
+id: c0025d70-14c3-4f88-90a6-141cd85cf9ea
+status: experimental
+description: |
+    Correlates two or more Kerberos service ticket requests refused with KDC_ERR_ETYPE_NOTSUPP (0xE)
+    from the same client address within 15 minutes. This pattern was produced in testing by
+    repeated Impacket GetUserSPNs runs against a Windows Server 2025 domain controller that refused
+    RC4 service tickets. The attack failed, but it shows an attacker with valid domain credentials
+    enumerating and requesting service tickets.
+references:
+    - https://attack.mitre.org/techniques/T1558/003/
+author: Francis Fabrizi (Logiksec)
+date: 2026-12-16
+tags:
+    - attack.credential-access
+    - attack.t1558.003
+correlation:
+    type: event_count
+    rules:
+        - kerberos_tgs_etype_not_supported
+    group-by:
+        - IpAddress
+    timespan: 15m
+    condition:
+        gte: 2
+falsepositives:
+    - A legacy RC4-only client retrying after RC4 has been disabled
+level: medium

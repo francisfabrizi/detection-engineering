@@ -1,0 +1,29 @@
+title: Kerberos TGT Issued With RC4 Encryption
+id: a94fec86-2067-4be8-bf12-e12d44994f65
+status: experimental
+description: |
+    Detects a Kerberos ticket-granting ticket (TGT) issued with RC4-HMAC (0x17). Current Windows
+    clients request AES (0x12), so an RC4 TGT usually comes from non-Windows tooling such as
+    Impacket, or from a legacy system. In testing it preceded every Kerberoasting attempt from the
+    attacker host by a few milliseconds, which makes it useful context when triaging the
+    Kerberoasting rules.
+references:
+    - https://attack.mitre.org/techniques/T1558/003/
+    - https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos
+author: Francis Fabrizi (Logiksec)
+date: 2026-12-16
+tags:
+    - attack.credential-access
+    - attack.t1558
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4768
+        TicketEncryptionType: '0x17'
+        Status: '0x0'
+    condition: selection
+falsepositives:
+    - Legacy operating systems, appliances or Linux hosts joined to the domain that still use RC4
+level: medium
