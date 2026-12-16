@@ -9,6 +9,7 @@ These are not threat feeds. Indicators (IP addresses, domains, hashes) are left 
 | Date | Report | Source | ATT&CK focus | Status |
 |---|---|---|---|---|
 | 2026-06 | [From Bing Search to Akira Ransomware](2026-06-akira-bumblebee-adaptixc2.md) | The DFIR Report | Discovery, credential access, impact | Draft, ideas untested |
+| 2026-11 | [Low-and-Slow Microsoft 365 Password Spray](2026-11-m365-password-spray-fluency.md) | Fluency Security | Credential access | Draft, ideas untested |
 
 ## Format
 
