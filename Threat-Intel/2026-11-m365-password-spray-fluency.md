@@ -3,7 +3,7 @@
 **Source report:** Fluency Security, "Advisory: Ongoing Microsoft 365 Password Spray and OpenBullet / SilverBullet Credential Stuffing", 1 November 2026
 **Link:** https://manual.fluencysecurity.com/splash/2026-11-01-m365-password-spray/
 **Write-up by:** Francis Fabrizi (Logiksec)
-**Status:** Draft. Detection ideas have not been tested.
+**Status:** Published. The detection ideas have not been tested.
 
 This is my own summary of a public report, written to find detection ideas. It is not a replacement for the original, which has the full evidence and Fluency's own rules and queries. Please read the original for the details.
 
