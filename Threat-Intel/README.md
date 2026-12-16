@@ -8,8 +8,8 @@ These are not threat feeds. Indicators (IP addresses, domains, hashes) are left 
 
 | Date | Report | Source | ATT&CK focus | Status |
 |---|---|---|---|---|
-| 2026-06 | [From Bing Search to Akira Ransomware](2026-06-akira-bumblebee-adaptixc2.md) | The DFIR Report | Discovery, credential access, impact | Draft, ideas untested |
-| 2026-11 | [Low-and-Slow Microsoft 365 Password Spray](2026-11-m365-password-spray-fluency.md) | Fluency Security | Credential access | Draft, ideas untested |
+| 2026-06 | [From Bing Search to Akira Ransomware](2026-06-akira-bumblebee-adaptixc2.md) | The DFIR Report | Discovery, credential access, impact | Ideas untested |
+| 2026-11 | [Low-and-Slow Microsoft 365 Password Spray](2026-11-m365-password-spray-fluency.md) | Fluency Security | Credential access | Ideas untested |
 
 ## Format
 
@@ -24,8 +24,8 @@ Each write-up contains:
 
 ## Status
 
-- **Draft:** detection ideas have not been tested.
-- **Tested:** ideas have been run against simulated activity in a lab and the results recorded.
+- **Ideas untested:** the write-up is complete, but the detection ideas in it have not been run in a lab.
+- **Ideas tested:** the ideas have been run against simulated activity in a lab and the results recorded.
 
 ## Disclaimer
 
