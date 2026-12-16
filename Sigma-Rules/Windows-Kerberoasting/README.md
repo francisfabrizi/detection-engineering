@@ -6,10 +6,10 @@ attacks from Kali with Impacket).
 
 | Rule | What it catches | Level |
 |---|---|---|
-| `win_security_kerberoasting_rc4_tgs_user_account.yml` | Successful RC4 (0x17) service ticket for a user-based service account | High |
-| `win_security_kerberos_tgs_etype_not_supported.yml` | Service ticket refused with 0xE (encryption type not supported) | Low |
-| `win_security_kerberoasting_blocked_attempts_correlation.yml` | Two or more 0xE refusals from one address in 15 minutes | Medium |
-| `win_security_kerberos_rc4_tgt_request.yml` | TGT issued with RC4, typical of Impacket and legacy clients | Medium |
+| `sigma/win_security_kerberoasting_rc4_tgs_user_account.yml` | Successful RC4 (0x17) service ticket for a user-based service account | High |
+| `sigma/win_security_kerberos_tgs_etype_not_supported.yml` | Service ticket refused with 0xE (encryption type not supported) | Low |
+| `sigma/win_security_kerberoasting_blocked_attempts_correlation.yml` | Two or more 0xE refusals from one address in 15 minutes | Medium |
+| `sigma/win_security_kerberos_rc4_tgt_request.yml` | TGT issued with RC4, typical of Impacket and legacy clients | Medium |
 
 ## What happened in the lab
 
@@ -68,7 +68,7 @@ index=wineventlog EventCode=4768 Ticket_Encryption_Type=0x17 Result_Code=0x0
 ```bash
 pip install sigma-cli
 sigma plugin install splunk
-sigma convert -t splunk -p splunk_windows win_security_kerberoasting_rc4_tgs_user_account.yml
+sigma convert -t splunk -p splunk_windows sigma/win_security_kerberoasting_rc4_tgs_user_account.yml
 ```
 
 The converted query uses Sigma's field names (`TicketEncryptionType`, `Status`,

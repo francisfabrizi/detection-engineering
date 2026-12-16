@@ -55,6 +55,27 @@ A Sigma detection designed to identify Windows reconnaissance activity involving
 
 Full documentation, including telemetry requirements and false positive analysis, is available in `Sigma-Rules/Windows-Recon-Commands/`.
 
+### Kerberoasting Detection
+
+Sigma rules and Splunk searches for Kerberoasting, built and tested in a home lab (Windows Server 2025 domain controller, Windows 11 clients, Splunk Enterprise, attacks from Kali with Impacket). The rules cover:
+
+- RC4 (`0x17`) service tickets issued for user-based service accounts (Event ID 4769)
+- Kerberoasting attempts blocked by the January 2026 RC4 hardening, failure code `0xE` (Event ID 4769), with a correlation rule for repeated attempts from one source
+- RC4 TGT requests typical of Impacket and legacy clients (Event ID 4768)
+
+**MITRE ATT&CK techniques:**
+
+- T1558.003 – Steal or Forge Kerberos Tickets: Kerberoasting
+
+**Implementations:**
+
+- Sigma YAML – four vendor-neutral rules, including a Sigma correlation rule.
+- Splunk SPL – searches written for the Splunk Add-on for Microsoft Windows field names, one of them saved as a scheduled alert.
+
+**Validation:** All four Sigma rules pass `sigma check` with no issues. The Splunk searches were run against live lab telemetry: four refused Kerberoasting attempts (failure code `0xE`), then one successful attempt after RC4 was deliberately re-enabled on a service account and the domain controller. The RC4 service ticket search returned only the attack event, with no false positives from the rest of the domain's Kerberos traffic. The converted Sigma queries have not yet been executed, because the lab uses classic event rendering and Sigma's field names match XML-rendered events.
+
+Full documentation, including the attack timeline and remediation, is available in `Sigma-Rules/Windows-Kerberoasting/`.
+
 ## Development Approach
 
 Projects follow a repeatable detection engineering workflow:
