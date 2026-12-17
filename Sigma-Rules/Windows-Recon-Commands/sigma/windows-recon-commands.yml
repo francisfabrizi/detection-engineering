@@ -1,6 +1,6 @@
 title: Windows Reconnaissance Commands Detection
 id: 82309d72-38a3-4e85-9c5f-aac6f3417bfe
-status: experimental
+status: test
 description: Detects execution of common Windows commands associated with user, group, system, network and domain reconnaissance.
 references:
   - https://attack.mitre.org/techniques/T1033/
