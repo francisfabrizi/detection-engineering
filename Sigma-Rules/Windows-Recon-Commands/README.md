@@ -184,15 +184,15 @@ Eight reconnaissance commands were run by hand as a standard domain user. The re
 
 | Check | Result |
 |---|---|
-| Splunk event-level query | Matched all 11 resulting Sysmon process events |
-| Splunk correlation (three or more distinct tools in five minutes) | One alert, raised when the third technique appeared, with seven seen in total |
+| Splunk event-level search | A search for the same tools matched all 11 resulting Sysmon process events |
+| Splunk correlation (three or more distinct tools in five minutes) | One alert using the burst check in the [Windows Reconnaissance triage playbook](../../Playbooks/Windows-Recon-Triage.md), raised when the third technique appeared, with seven seen in total |
 | Event ID 4688 with command-line logging | Captured the same 11 events |
 
 Notes from the test:
 
 - Each `net` command also starts `net1.exe`, so one typed command can produce two events. The Splunk search treats them as one tool.
 - The Splunk search uses fixed five-minute clock windows, so activity that crosses a window boundary can be split. The Python correlation uses a sliding window and raised one alert on the same activity.
-- Only Splunk was tested. The Sentinel and Elastic queries have not yet been run.
+- Only Splunk was tested. The files in `spl/` were not run separately, and the correlation search lives in the playbook, not in this folder. The Sentinel and Elastic queries have not yet been run.
 
 ## 6. SIEM Implementations
 
@@ -210,7 +210,7 @@ The event-level implementations cover the six reconnaissance categories and incl
 
 The Sigma-to-Splunk conversion also includes a parent-process exclusion for `net1.exe` events launched by `net.exe`. The effectiveness of this exclusion depends on the available CIM field mappings.
 
-These files currently provide event-level detection logic. Behavioural correlation was validated in Python on the anonymised dataset and, using a Splunk search, in the December 2026 lab test (see section 5). It has not yet been implemented or tested in Sentinel or Elastic.
+These files currently provide event-level detection logic. Behavioural correlation was validated in Python on the anonymised dataset and, using the playbook's Splunk burst check, in the December 2026 lab test (see section 5). The Splunk correlation is not yet a file in `spl/`, and it has not been implemented or tested in Sentinel or Elastic.
 
 The following behavioural correlation requirements remain to be implemented and validated in Sentinel and Elastic:
 
@@ -247,8 +247,8 @@ This is a known limitation of the current correlation strategy. Potential future
 | Python syntax | Validated | Compilation passed |
 | Sigma syntax | Validated | No validation issues |
 | Sigma parent-field mapping | Pending | Confirm backend mapping for `ParentImage` |
-| Splunk event-level query | Validated | Lab test, December 2026: matched all 11 Sysmon events |
-| Splunk behavioural correlation | Validated | Lab test, December 2026: one alert at the third technique. Fixed five-minute windows |
+| Splunk event-level search | Validated | Lab test, December 2026: matched all 11 Sysmon events. The files in `spl/` were not run separately |
+| Splunk behavioural correlation | Validated | Lab test, December 2026: the playbook burst check raised one alert at the third technique. Fixed five-minute windows. Not yet a file in `spl/` |
 | Sentinel event-level query | Pending | Not yet executed against dataset |
 | Sentinel behavioural correlation | Pending | Not yet implemented |
 | Elastic event-level query | Pending | Not yet executed against dataset |
