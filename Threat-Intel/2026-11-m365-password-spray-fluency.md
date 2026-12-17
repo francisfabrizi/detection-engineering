@@ -78,6 +78,8 @@ Nothing here has been tested yet. I plan to:
 1. Use a test tenant that I own, or sample sign-in data in the Entra `SigninLogs` format, and never run any spraying against a tenant I do not own.
 2. Generate a few failed sign-ins to the test accounts with a mix of wrong passwords, lockouts and an MFA prompt.
 3. Run the classic per-address rule and the tenant-wide rule against the same data and record which one fires.
+
+   *Progress (December 2026):* steps 1 and 2 were done on a small scale. A test tenant I own, five test accounts and one spray round from one IP address. The playbook's per-address query and its correct-password check were run on that capture. The tenant-wide rule was not, because a single source address cannot test it. The remaining ideas are still untested.
 4. Record false positives, such as shared office addresses and password resets, then update the status.
 
 ## 6. Limitations
