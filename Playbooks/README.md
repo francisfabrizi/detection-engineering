@@ -9,7 +9,7 @@ They are written generically from public frameworks and common log sources, with
 | Playbook | Linked detection | ATT&CK | Status |
 |---|---|---|---|
 | [Windows Reconnaissance Triage](Windows-Recon-Triage.md) | [Windows Reconnaissance Commands](../Sigma-Rules/Windows-Recon-Commands/README.md) | T1033, T1016, T1082, T1087, T1069, T1482, T1018 | Draft, SPL tested |
-| [Password Spraying Triage](Password-Spraying-Triage.md) | Planned | T1110.003 | Draft |
+| [Password Spraying Triage](Password-Spraying-Triage.md) | Planned | T1110.003 | Draft, partly tested |
 
 ## Structure
 
@@ -27,6 +27,7 @@ Each playbook contains:
 
 - **Draft:** queries have not yet been run against lab data.
 - **Draft, SPL tested:** the Splunk queries have been run against simulated activity in a lab and the results recorded. The KQL queries have not been run.
+- **Draft, partly tested:** some queries have been run against simulated activity in a lab. The playbook lists which ones.
 - **Tested:** all queries have been run against simulated activity in a lab and the results recorded.
 
 ## Disclaimer
