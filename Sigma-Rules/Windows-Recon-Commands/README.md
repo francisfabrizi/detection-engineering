@@ -176,6 +176,24 @@ Test files:
 - `tests/test_synthetic_burst.py`
 - `tests/expected_results.md`
 
+### Lab test on live telemetry (December 2026)
+
+The detection was run in a home lab against real process-creation telemetry. A Windows 11 host (WS01) joined to a domain sent Sysmon and Windows Security Event ID 4688 logs (with command-line auditing) to Splunk.
+
+Eight reconnaissance commands were run by hand as a standard domain user. The results:
+
+| Check | Result |
+|---|---|
+| Splunk event-level query | Matched all 11 resulting Sysmon process events |
+| Splunk correlation (three or more distinct tools in five minutes) | One alert, raised when the third technique appeared, with seven seen in total |
+| Event ID 4688 with command-line logging | Captured the same 11 events |
+
+Notes from the test:
+
+- Each `net` command also starts `net1.exe`, so one typed command can produce two events. The Splunk search treats them as one tool.
+- The Splunk search uses fixed five-minute clock windows, so activity that crosses a window boundary can be split. The Python correlation uses a sliding window and raised one alert on the same activity.
+- Only Splunk was tested. The Sentinel and Elastic queries have not yet been run.
+
 ## 6. SIEM Implementations
 
 Platform-specific event-level queries are provided in the following locations:
@@ -192,9 +210,9 @@ The event-level implementations cover the six reconnaissance categories and incl
 
 The Sigma-to-Splunk conversion also includes a parent-process exclusion for `net1.exe` events launched by `net.exe`. The effectiveness of this exclusion depends on the available CIM field mappings.
 
-These files currently provide event-level detection logic. Behavioural correlation remains implemented and tested only in Python.
+These files currently provide event-level detection logic. Behavioural correlation was validated in Python on the anonymised dataset and, using a Splunk search, in the December 2026 lab test (see section 5). It has not yet been implemented or tested in Sentinel or Elastic.
 
-The following behavioural correlation requirements remain to be implemented and validated in each SIEM:
+The following behavioural correlation requirements remain to be implemented and validated in Sentinel and Elastic:
 
 - Group events by hostname and username.
 - Apply a five-minute sliding window.
@@ -202,7 +220,7 @@ The following behavioural correlation requirements remain to be implemented and 
 - Suppress duplicate `net1.exe` child events using reliable parent-child process relationships.
 - Preserve direct `net1.exe` execution.
 
-**Validation limitation:** The SPL, Microsoft Sentinel KQL and Elastic implementations have not yet been executed against the Windows Event ID 4688 test dataset. The Python results must not be interpreted as validation of those platform-specific queries.
+**Validation limitation:** The Splunk queries were run against lab telemetry in December 2026 (see section 5). The Microsoft Sentinel KQL and Elastic implementations have not yet been executed. The Python results must not be interpreted as validation of those platform-specific queries.
 
 ## 7. Known Detection Gap: Low-and-Slow Reconnaissance
 
@@ -229,8 +247,8 @@ This is a known limitation of the current correlation strategy. Potential future
 | Python syntax | Validated | Compilation passed |
 | Sigma syntax | Validated | No validation issues |
 | Sigma parent-field mapping | Pending | Confirm backend mapping for `ParentImage` |
-| Splunk event-level query | Pending | Syntax and data validation required |
-| Splunk behavioural correlation | Pending | Not yet implemented |
+| Splunk event-level query | Validated | Lab test, December 2026: matched all 11 Sysmon events |
+| Splunk behavioural correlation | Validated | Lab test, December 2026: one alert at the third technique. Fixed five-minute windows |
 | Sentinel event-level query | Pending | Not yet executed against dataset |
 | Sentinel behavioural correlation | Pending | Not yet implemented |
 | Elastic event-level query | Pending | Not yet executed against dataset |
