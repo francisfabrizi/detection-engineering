@@ -1,0 +1,15 @@
+# Rule 1: Web Access to WordPress Backup Archives (any status code)
+# Assumes the access_combined sourcetype (fields: clientip, uri_path, status). Adjust index and field names to your environment.
+index=weblab sourcetype=access_combined
+| eval p=lower(uri_path)
+| where match(p,"/wp-content/(ai1wm-backups/|backuply/backups|updraft/|uploads/wp-file-manager-pro/fm_backup/|uploads/wp-staging/backups/|backups-dup-)")
+| where match(p,"(\\.wpress|\\.sql|\\.sql\\.gz|\\.sql\\.zip|\\.gz|\\.zip|\\.daf|\\.wpstg)$")
+| table _time clientip method uri_path status bytes
+
+# Rule 2: Successful Download of WordPress Backup Archive (status 200 or 206 only)
+index=weblab sourcetype=access_combined
+| eval p=lower(uri_path)
+| where match(p,"/wp-content/(ai1wm-backups/|backuply/backups|updraft/|uploads/wp-file-manager-pro/fm_backup/|uploads/wp-staging/backups/|backups-dup-)")
+| where match(p,"(\\.wpress|\\.sql|\\.sql\\.gz|\\.sql\\.zip|\\.gz|\\.zip|\\.daf|\\.wpstg)$")
+| where status=200 OR status=206
+| table _time clientip method uri_path status bytes
