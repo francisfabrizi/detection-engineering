@@ -1,0 +1,91 @@
+title: Web Access to WordPress Backup Archives
+id: 98c12261-593a-4f0f-abd9-020814c4693f
+status: experimental
+description: |
+    Detects HTTP requests for WordPress backup archives and database dumps stored
+    under the web root by common backup and migration plugins (All-in-One WP
+    Migration, Backuply, UpdraftPlus, WP File Manager, WP Staging, Duplicator).
+    These plugins often rely on .htaccess to block access, which some hosts
+    (e.g. Nginx-based managed WordPress) ignore, leaving full-site backups
+    downloadable. A successful (2xx) response is a likely data exposure.
+references:
+    - https://github.com/francisfabrizi/detection-engineering/tree/main/Assessments
+author: Francis Fabrizi (Logiksec)
+date: 2026-12-17
+tags:
+    - attack.collection
+    - attack.t1005
+    - attack.reconnaissance
+    - attack.t1595.003
+logsource:
+    category: webserver
+detection:
+    selection_backup_paths:
+        cs-uri-stem|contains:
+            - '/wp-content/ai1wm-backups/'
+            - '/wp-content/backuply/backups'
+            - '/wp-content/updraft/'
+            - '/wp-content/uploads/wp-file-manager-pro/fm_backup/'
+            - '/wp-content/uploads/wp-staging/backups/'
+            - '/wp-content/backups-dup-'
+    selection_backup_ext:
+        cs-uri-stem|endswith:
+            - '.wpress'
+            - '.sql'
+            - '.sql.gz'
+            - '.sql.zip'
+            - '.gz'
+            - '.zip'
+            - '.daf'
+            - '.wpstg'
+    condition: all of selection_*
+falsepositives:
+    - Site administrators downloading their own backups via a direct link
+    - Authorised vulnerability scans of the site
+level: high
+---
+title: Successful Download of WordPress Backup Archive
+id: 188af16c-0a75-4432-8141-1a7e289b657e
+status: experimental
+related:
+    - id: 98c12261-593a-4f0f-abd9-020814c4693f
+      type: derived
+description: |
+    Higher-confidence variant of the rule above: only fires when the server
+    returned a successful response, i.e. the archive was actually served.
+    Treat any hit from an IP outside the site owner's as a confirmed data
+    exposure.
+author: Francis Fabrizi (Logiksec)
+date: 2026-12-17
+tags:
+    - attack.collection
+    - attack.t1005
+logsource:
+    category: webserver
+detection:
+    selection_backup_paths:
+        cs-uri-stem|contains:
+            - '/wp-content/ai1wm-backups/'
+            - '/wp-content/backuply/backups'
+            - '/wp-content/updraft/'
+            - '/wp-content/uploads/wp-file-manager-pro/fm_backup/'
+            - '/wp-content/uploads/wp-staging/backups/'
+            - '/wp-content/backups-dup-'
+    selection_backup_ext:
+        cs-uri-stem|endswith:
+            - '.wpress'
+            - '.sql'
+            - '.sql.gz'
+            - '.sql.zip'
+            - '.gz'
+            - '.zip'
+            - '.daf'
+            - '.wpstg'
+    selection_success:
+        sc-status:
+            - 200
+            - 206
+    condition: all of selection_*
+falsepositives:
+    - Site administrators downloading their own backups via a direct link
+level: critical
